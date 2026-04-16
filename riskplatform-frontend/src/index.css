@@ -1,0 +1,654 @@
+/* =========================================================
+   ENTERPRISE UI DESIGN SYSTEM – FINAL VERSION
+   Single CSS File – Premium / Modern / Professional
+========================================================= */
+
+/* -------------------------
+   THEME VARIABLES
+------------------------- */
+:root {
+  --blue-1: #2563eb;
+  --blue-2: #1e40af;
+  --violet: #7c3aed;
+  --cyan: #06b6d4;
+
+  /* ✅ SOFT PREMIUM BACKGROUND */
+  --bg-main:
+    radial-gradient(circle at 10% 10%, #eef2ff, transparent 40%),
+    radial-gradient(circle at 90% 20%, #ede9fe, transparent 45%),
+    linear-gradient(skyblue, lightyellow);
+
+  /* ✅ SOFT CARD (NOT FULL GLASS) */
+  --bg-card: rgba(255, 255, 255, 0.92);
+
+  /* ✅ VERY LIGHT GLASS (OPTIONAL) */
+  --bg-glass: rgba(255, 255, 255, 0.85);
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+
+  --radius: 14px;
+
+  /* ✅ PREMIUM SHADOWS */
+  --shadow-soft: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 16px 40px rgba(15, 23, 42, 0.14);
+
+  /* ✅ UNIFIED MOTION */
+  --transition: all 0.28s cubic-bezier(.22,.61,.36,1);
+}
+
+/* -------------------------
+   RESET & BASE
+------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========================================================
+   LOGIN / CHANGE PASSWORD (PREMIUM BACKGROUND)
+========================================================= */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at top left, #3b82f6, transparent 45%),
+    radial-gradient(circle at bottom right, #7c3aed, transparent 45%),
+    linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+.auth-card {
+  display: flex;
+  width: 920px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-left {
+  flex: 1;
+  padding: 50px;
+  background: linear-gradient(135deg, var(--blue-1), var(--violet));
+  color: white;
+}
+
+.auth-left h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.auth-left p {
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.auth-right {
+  flex: 1;
+  padding: 50px;
+}
+
+.auth-right h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   FORMS & VALIDATION
+========================================================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+input, select, textarea {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--blue-1);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+.alert-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.alert-success {
+  color: var(--success);
+  font-size: 13px;
+}
+
+/* =========================================================
+   BUTTONS (GRADIENT + ANIMATION)
+========================================================= */
+button {
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--blue-1), var(--violet));
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   LAYOUT (SIDEBAR REMOVED)
+========================================================= */
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar disabled visually */
+.sidebar {
+  display: none;
+}
+
+/* =========================================================
+   NAVBAR (TOP‑ONLY, MODERN)
+========================================================= */
+.topbar {
+  height: 72px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.topbar-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.account-panel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--blue-1), var(--violet));
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+.main-content {
+  padding: 30px;
+}
+
+/* =========================================================
+   DASHBOARD SUMMARY CARDS
+========================================================= */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.summary-card h3 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.summary-card p {
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* =========================================================
+   TABLES (ENTERPRISE)
+========================================================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  padding: 14px;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+td {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .auth-card {
+    flex-direction: column;
+    width: 90%;
+  }
+}
+
+  /* =========================================================
+   FINAL POLISH – INTERACTIONS & HOVER EFFECTS
+========================================================= */
+
+/* ---------- Navbar Menu Hover ---------- */
+.topbar nav a {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.topbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(135deg, var(--blue-1), var(--violet));
+  transition: width 0.3s ease;
+}
+
+.topbar nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- Avatar Hover ---------- */
+.avatar-circle:hover {
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.25);
+  transform: scale(1.05);
+}
+
+/* ---------- Card Hover Glow ---------- */
+.summary-card:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(99,102,241,0.06),
+    var(--bg-card)
+  );
+}
+
+/* ---------- Table Header Enhancement ---------- */
+th {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Table Row Hover ---------- */
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+/* ---------- Button Hover Animation ---------- */
+.btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    var(--violet),
+    var(--blue-1)
+  );
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+/* ---------- Delete Button Hover ---------- */
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220,38,38,0.35);
+}
+
+/* ---------- Input Error Focus ---------- */
+.alert-error {
+  margin-top: -6px;
+}
+
+/* ---------- Login Card Glow ---------- */
+.auth-card:hover {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+/* NAVBAR – STRONG VISUAL SEPARATION */
+.topbar {
+  background: linear-gradient(
+    90deg,
+    #0f172a,
+    #1e293b
+  );
+  color: white;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+}
+
+.topbar-title,
+.topbar nav a {
+  color: white;
+}
+
+.topbar nav a {
+  opacity: 0.85;
+}
+
+.topbar nav a:hover {
+  opacity: 1;
+}
+
+.summary-card.total:hover {
+  background: linear-gradient(135deg, #e0e7ff, white);
+}
+
+.summary-card.open:hover {
+  background: linear-gradient(135deg, #fef3c7, white);
+}
+
+.summary-card.progress:hover {
+  background: linear-gradient(135deg, #dbeafe, white);
+}
+
+.summary-card.closed:hover {
+  background: linear-gradient(135deg, #dcfce7, white);
+}
+
+.summary-card .card-icon {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+
+.btn-secondary {
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  color: #1e3a8a;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #c7d2fe, #a5b4fc);
+}
+
+.main-content {
+  animation: slideFade 0.6s ease;
+}
+
+@keyframes slideFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TABLE HEADER FIX ===== */
+thead {
+  background-color: #1e293b; /* dark header */
+}
+
+th {
+  color: #f8fafc;           /* white text */
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  border-bottom: 2px solid #334155;
+}
+
+/* ===== LOGOUT BUTTON HOVER FIX ===== */
+.topbar .btn-primary:hover {
+  background-color: #22c55e; /* green hover */
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.4);
+}
+
+/* ===== TABLE HEADER & BODY ALIGNMENT FIX ===== */
+table {
+  table-layout: fixed; /* forces consistent column widths */
+}
+
+th, td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 14px 16px; /* ensure identical padding */
+  box-sizing: border-box;
+}
+
+
+
+/* Prevent button width from breaking alignment */
+td button {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   FINAL TABLE POLISH – CSS ONLY
+   (Status pills, column widths, sticky header, zebra rows)
+========================================================= */
+
+/* ✅ Ensure sticky header always looks solid */
+table thead th {
+  background-color: #1e293b; /* reinforce header */
+}
+
+/* ✅ Column width safety (no overflow break) */
+th.email-col,
+td.email-col {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+th.action-col,
+td.action-col {
+  white-space: nowrap;
+}
+
+/* ✅ Status pill vertical alignment */
+.status-pill {
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ✅ Zebra striping + hover harmony */
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #eef2ff;
+}
+
+/* ============================/* =================ILL – FINAL FIX
+============================ */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  min-width: 90px;
+}
+
+.status-open {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.status-progress {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.status-closed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* ✅ Tier‑1 polish */
+
+/* Make summary cards feel clickable */
+.summary-card.clickable {
+  cursor: pointer;
+}
+
+.summary-card.clickable:hover {
+  transform: translateY(-2px);
+}
+
+/* Clear filter text */
+.clear-filter {
+  font-size: 13px;
+  color: #4f46e5;
+  cursor: pointer;
+}
+
+.clear-filter:hover {
+  text-decoration: underline;
+}
+
+/* Table meta info */
+.table-meta {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+/* Smooth fade when table updates */
+.table-fade {
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   PAGE SURFACE – PREMIUM CONTENT CONTAINER
+========================================================= */
+
+.page-surface {
+  background: transparent;
+  border-radius: var(--radius);
+  animation: slideFade 0.6s ease;
+}
+
+/* Optional future polish */
+.page-surface > * {
+  animation: fadeIn 0.25s ease;
+}
